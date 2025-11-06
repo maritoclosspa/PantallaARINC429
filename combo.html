@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Selección de Instrumentos</title>
+</head>
+<body>
+
+<h3>Selección de sistema e instrumentos</h3>
+
+<label for="sistema">Seleccione un sistema:</label>
+<select id="sistema" onchange="actualizarInstrumentos()">
+  <option value="">-- Seleccione --</option>
+  <option value="motores">Motores</option>
+  <option value="control">Sistemas de Control de Vuelo</option>
+  <option value="navegacion">Navegación</option>
+</select>
+
+<br><br>
+
+<label for="instrumento">Seleccione un instrumento:</label>
+<select id="instrumento">
+  <option value="">-- Seleccione un sistema primero --</option>
+</select>
+
+<script>
+function actualizarInstrumentos() {
+  var sistema = document.getElementById("sistema").value;
+  var instrumentoSelect = document.getElementById("instrumento");
+
+  // Limpia opciones previas
+  instrumentoSelect.innerHTML = "";
+
+  var instrumentos = {
+    motores: ["Indicador de RPM", "Medidor de Temperatura", "Presión de Aceite", "Flujo de Combustible"],
+    control: ["Alerones", "Elevadores", "Timón de Dirección", "Flaps Automáticos"],
+    navegacion: ["Horizonte Artificial", "Indicador de Rumbo", "Altímetro", "GPS de Cabina"]
+  };
+
+  if (sistema && instrumentos[sistema]) {
+    for (var i = 0; i < instrumentos[sistema].length; i++) {
+      var option = document.createElement("option");
+      option.text = instrumentos[sistema][i];
+      option.value = instrumentos[sistema][i];
+      instrumentoSelect.add(option);
+    }
+  } else {
+    var option = document.createElement("option");
+    option.text = "-- Seleccione un sistema primero --";
+    instrumentoSelect.add(option);
+  }
+}
+</script>
+
+</body>
+</html>
